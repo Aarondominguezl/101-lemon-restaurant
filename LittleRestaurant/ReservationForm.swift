@@ -49,12 +49,18 @@ struct ReservationForm: View {
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled(true)
                 
+                if userName.isEmpty {
+                    Text("Please write a Name")
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                    }
+                
                 Stepper("Guest \(guestCount)",value:$guestCount,in: 1...10)
                 
                 if guestCount > 8 {
-                    Text("Large group, we'll do our best to accomodate you")
+                    Text("Large group, please call ahead")
                         .font(.footnote)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.red)
                 }
             }
             //Contact
@@ -65,6 +71,7 @@ struct ReservationForm: View {
             Section(header: Text("Contact details")){
                 TextField("Phone",text: $phoneNumber)
                 
+                //Show a message to request a phone number and verifies that it has the 10 digits of a phone
                 if phoneNumber.isEmpty {
                     Text("Phone number is required")
                         .font(.footnote)
@@ -85,8 +92,12 @@ struct ReservationForm: View {
                 TextField("Occasion(Birthday,Anniversary,etc.)",text: $occasion)
                 Stepper("Number of Children \(childrenCount)",value:$childrenCount,in: 0...5)
                 
-                
-
+                //Show message only if there are children in the reservation
+                if childrenCount > 0 {
+                    Text("The table will be adjusted for the \(childrenCount) children")
+                        .font(.footnote)
+                        .foregroundStyle(.green)
+                }
             }
             //Printing info
             Section(header:Text("Actions")){
