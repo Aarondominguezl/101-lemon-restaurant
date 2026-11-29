@@ -14,10 +14,12 @@ struct ReservationForm: View {
     let restaurantName = "Little Lemon"
     
     //state variables- if the value change, update the UI
-    @State private var userName = "" //empty cause is a readable and printable value that can be modify, checks reservation details(everything I write in there, it will be displayed in the name section, but also i can modify the Name section to display another name
+    @State private var userName = "" /*empty cause is a readable and printable value that can be modify, checks reservation details(everything I write in there, it will be displayed in the name section, but also i can modify the Name section to display another name*/
     @State private var guestCount = 1
     @State private var phoneNumber = ""
     @State private var previewText = ""
+    @State private var occasion = ""
+    @State private var childrenCount = 0
     
     //body-everything that is displayed to the user
     var body: some View {
@@ -47,7 +49,13 @@ struct ReservationForm: View {
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled(true)
                 
-                Stepper("Guest \(guestCount)",value:$guestCount,in: 1...10) //Stepper is 
+                Stepper("Guest \(guestCount)",value:$guestCount,in: 1...10)
+                
+                if guestCount > 8 {
+                    Text("Large group, we'll do our best to accomodate you")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                }
             }
             //Contact
             //1. create a contact section
@@ -56,12 +64,38 @@ struct ReservationForm: View {
             
             Section(header: Text("Contact details")){
                 TextField("Phone",text: $phoneNumber)
+                
+                if phoneNumber.isEmpty {
+                    Text("Phone number is required")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                } else if phoneNumber.count < 10 {
+                    Text("Number too short - Keep typing")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                } else {
+                    Text("Looks good!")
+                        .font(.footnote)
+                        .foregroundStyle(.green)
+                }
+            }
+            
+            
+            Section(header: Text("Optional")){
+                TextField("Occasion(Birthday,Anniversary,etc.)",text: $occasion)
+                Stepper("Number of Children \(childrenCount)",value:$childrenCount,in: 0...5)
+                
+                
+
             }
             //Printing info
             Section(header:Text("Actions")){
                 Button("Preview reservation"){
                     previewText = """
                         Name:\(userName)
+                        Guest: \(guestCount)
+                        Children: \(childrenCount)
+                        Occasion: \(occasion)
                         """
                 }
             }
