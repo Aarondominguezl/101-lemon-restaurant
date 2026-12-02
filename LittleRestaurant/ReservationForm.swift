@@ -20,6 +20,7 @@ struct ReservationForm: View {
     @State private var previewText = ""
     @State private var occasion = ""
     @State private var childrenCount = 0
+    @State private var outdoorSeating = false
     
     //body-everything that is displayed to the user
     var body: some View {
@@ -42,21 +43,21 @@ struct ReservationForm: View {
                     }
                 }
                 .padding(.vertical,4)//adds vertical space
-            }//Section
+            } //Section
             //reservation details
             Section(header: Text("Reservation details")){
                 TextField("Name", text: $userName) //$userName calls the state variable
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled(true)
-                
+                //Ask the user to write a Name for the reservation
                 if userName.isEmpty {
                     Text("Please write a Name")
-                    .font(.footnote)
-                    .foregroundStyle(.red)
-                    }
-                
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                }
+                //Select the number of guests
                 Stepper("Guest \(guestCount)",value:$guestCount,in: 1...10)
-                
+                //Show a warning message if there are 8 or more guests
                 if guestCount > 8 {
                     Text("Large group, please call ahead")
                         .font(.footnote)
@@ -81,7 +82,7 @@ struct ReservationForm: View {
                         .font(.footnote)
                         .foregroundStyle(.orange)
                 } else {
-                    Text("Looks good!")
+                    Text("Looks good")
                         .font(.footnote)
                         .foregroundStyle(.green)
                 }
@@ -98,22 +99,34 @@ struct ReservationForm: View {
                         .font(.footnote)
                         .foregroundStyle(.green)
                 }
-            }
-            //Printing info
-            Section(header:Text("Actions")){
-                Button("Preview reservation"){
-                    previewText = """
-                        Name:\(userName)
-                        Guest: \(guestCount)
-                        Children: \(childrenCount)
-                        Occasion: \(occasion)
-                        """
+                
+                Toggle("Outdoor seating", isOn: $outdoorSeating) //Turn outdoor seating to true
+                
+                if outdoorSeating {
+                    Text("You will be seated in our outdoor area")
+                        .font(.footnote)
+                        .foregroundStyle(.green)
                 }
             }
-            Section{
+            .padding(.vertical, 0)
+            
+                //Printing info
+                Section {
+                    Button("Preview reservation"){
+                        previewText = """
+                        Name:\(userName)
+                        Guest: \(guestCount)
+                        Phone Number: \(phoneNumber)
+                        Children: \(childrenCount)
+                        Occasion: \(occasion)
+                        Outdoor seating: \(outdoorSeating ? "Yes" : "No") 
+                        """ //Ternary operator 
+                    }
+                }
+            Section {
                 Text(previewText)
             }
-        }
+        } //Form
     }
 }
 

@@ -66,6 +66,8 @@ import Playgrounds
         print("Regular")
     }
     
-    //Ternary operator
+    /*Ternary operator
+     condition ? true : false
+    */
     price > 10 ? print("Premium") : print("Regular")
 }
