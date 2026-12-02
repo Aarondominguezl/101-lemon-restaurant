@@ -108,7 +108,6 @@ struct ReservationForm: View {
                         .foregroundStyle(.green)
                 }
             }
-            .padding(.vertical, 0)
             
                 //Printing info
                 Section {
