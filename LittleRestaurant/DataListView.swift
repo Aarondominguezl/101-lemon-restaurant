@@ -1,3 +1,5 @@
+// xcode: set sdk=iOS
+
 //
 //  DataListView.swift
 //  
@@ -8,8 +10,24 @@
 import SwiftUI
 
 struct DataListView: View {
+    //Logic
+    let studentsList:[String] = ["Tim","Aaron", "Mark", "Cole", "Leo"]
+    let sportList:[String] = ["Soccer", "Basketball", "Baseball", "Tennis", "Swimming"]
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        List {
+            Section(header: Text("Students")){
+                ForEach(studentsList, id:\.self) { student in
+                    Text(student)
+                }
+            }
+            Section(header: Text("Favorite Sports")){
+                ForEach(sportList, id: \.self) { sport in
+                    Text(sport)
+                }
+                
+            }
+        }
     }
 }
 

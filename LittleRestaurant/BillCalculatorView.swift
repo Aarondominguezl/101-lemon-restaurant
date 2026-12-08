@@ -127,7 +127,7 @@ struct BillCalculatorView: View {
                 }
                 
             }
-        }
+        }//Form
     }
 }
 
