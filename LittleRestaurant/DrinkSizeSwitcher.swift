@@ -63,7 +63,6 @@ struct DrinkSizeSwitcher: View {
                 }
             }
             .buttonStyle(.borderedProminent)
-            
         }//VStack
         .frame(maxWidth: .infinity, maxHeight: .infinity) //Define width and high
         .background(.cyan.opacity(0.3))
