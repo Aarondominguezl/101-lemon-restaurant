@@ -39,7 +39,9 @@ import Playgrounds
     
     // Accessing values
     
-    print(studentInformation["firstName"]) //optional = if the firstName doesnt exist, the program won't work
+    //print(studentInformation["firstName"])
+    //optional = if the firstName doesnt exist, the program won't work
+    
     print(studentInformation["firstName"]!) //quits the optional on the print, but it secures that it will have the firstName
     print(studentInformation["firstName"] ?? "Not found")// Its the best option, if the code doesnt have the firstName, it will say Not found
     

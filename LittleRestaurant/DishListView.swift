@@ -70,7 +70,7 @@ struct DishListView: View {
         
         Dish(
             name: "Lotus Cheesecake",
-             category: "Dessert",
+             category: "Desserts",
              price: 5.75,
              description: "Creamy cheesecake on a crunchy caramelized Lotus cookie crust, topped with Lotus spread and whipped cream.",
              imageName: "Lotus-Cheesecake"
@@ -78,22 +78,65 @@ struct DishListView: View {
         
     ]
     
+    var categories = ["All", "Breakfast", "Salads", "Main Courses", "Desserts", "Drinks"]
+    
+    @State private var selectedCategory: String = "All"
+    
+    // Computed property
+    var filteredDishes:[Dish] {
+        if selectedCategory == "All" {
+            return dishes
+        } else {
+            return dishes.filter { $0.category == selectedCategory }
+        }
+    }
     
     
     var body: some View {
         NavigationStack {
             ZStack {
-                VStack {
+                VStack (alignment: .leading){
                     // Title
                     Text("Find the Best Food Around You")
                         .bold()
                         .font(.system(size: 40))
                         .padding(.leading)
                     
+                    // Subtitle
+                    Text("Discover Food")
+                        .font(.system(size: 20, weight: .bold))
+                    
+                    // Categories Menu
+                    ScrollView(.horizontal, showsIndicators: false) { // showsIndicators: false to remove the line indicator
+                        HStack{
+                            ForEach(categories, id:\.self) { category in
+                            Text(category)
+                                    .bold()
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(
+                                        selectedCategory == category
+                                        ? .black
+                                        : .gray.opacity(0.45)
+                                    ) // Ternary operator
+                                    .foregroundStyle(
+                                        selectedCategory == category
+                                        ? .white
+                                        : .black
+                                    )
+                                    .onTapGesture { // What you want to do when the option category is clicked
+                                        selectedCategory = category
+                                    }
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                        }
+                    }
+                        
+                        
                     // Grid(cuadriculas)
                     ScrollView {
                         LazyVGrid(columns: [GridItem(spacing: 1), GridItem()],spacing: 5) {
-                            ForEach(dishes) { dish in  //Before: ForEach(dishes, id:\.name) { dish in
+                            ForEach(filteredDishes) { dish in  //Before: ForEach(dishes, id:\.name) { dish in
                                 // id:\(name) and not id\.self because is a custom id(its in the dish file)
                                 VStack (alignment: .leading) {
                                     Image(dish.imageName)
